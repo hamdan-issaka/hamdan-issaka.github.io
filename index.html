@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Issaka Hamdan — Mechanical Engineer</title>
+  <meta name="description" content="Mechanical Engineering student at the University of Ottawa. Hands-on experience in CAD, industrial equipment, technical inspections, and engineering documentation. Bilingual EN/FR." />
+
+  <!-- SEO / OG
+       ⚠ REPLACE https://example.com WITH YOUR REAL URL once deployed.
+       LinkedIn, Facebook and Slack require an ABSOLUTE https:// URL for
+       og:image and og:url — a relative path is ignored and no preview
+       card is shown. Only these two lines need changing. -->
+  <meta property="og:title" content="Issaka Hamdan — Mechanical Engineer" />
+  <meta property="og:description" content="Mechanical Engineering student at uOttawa. CAD, machining and technical documentation. SolidWorks · Creo · GD&amp;T · Bilingual EN/FR." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:site_name" content="Issaka Hamdan" />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:image" content="https://example.com/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Issaka Hamdan — Mechanical Engineer. University of Ottawa. CAD, machining and technical documentation." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Issaka Hamdan — Mechanical Engineer" />
+  <meta name="twitter:description" content="Mechanical Engineering student at uOttawa. CAD, machining and technical documentation." />
+  <meta name="twitter:image" content="https://example.com/assets/og-cover.png" />
+
+  <meta name="theme-color" content="#08090C" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══ LOADER ══ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-logo">IH<span>.</span></div>
+      <div class="loader-tagline">Mechanical Engineer</div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar-fill" id="loaderFill"></div>
+      </div>
+      <div class="loader-pct" id="loaderPct">0%</div>
+    </div>
+  </div>
+
+  <!-- ══ CANVAS BG ══ -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════ NAV ══════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Issaka Hamdan">IH<span>.</span></a>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+    <section id="hero" aria-label="Hero section">
+      <div class="hero-bg-accent" aria-hidden="true"></div>
+      <div class="hero-bg-accent-2" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="hero-badge">Mechanical Engineer</span>
+              <span class="hero-status">
+                <span class="hero-status-dot" aria-hidden="true"></span>
+                Available for opportunities
+              </span>
+            </div>
+
+            <h1 class="hero-name">
+              Issaka<br/><span class="accent" id="heroNameAccent" data-text="Hamdan">Hamdan</span>
+            </h1>
+
+            <p class="hero-title" aria-label="Mechanical Engineering Student · CAD Specialist · Field Engineer">
+              <span id="typingText"></span><span class="typing-cursor" aria-hidden="true"></span>
+            </p>
+
+            <p class="hero-bio">
+              Mechanical Engineering student at the University of Ottawa with hands-on experience in
+              industrial equipment, CAD modeling, and technical inspections. Bilingual in English and French,
+              with a strong foundation in precision engineering and multidisciplinary collaboration.
+            </p>
+
+            <div class="hero-actions">
+              <a href="mailto:hissa035@uottawa.ca" class="btn-primary magnetic" aria-label="Send email to Issaka">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Get in Touch
+              </a>
+              <a href="https://www.linkedin.com/in/hamdan-issaka" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic" aria-label="View LinkedIn profile">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </a>
+              <a href="assets/Issaka_Hamdan_CV.pdf" download="Issaka_Hamdan_CV.pdf" class="btn-secondary magnetic" aria-label="Download CV as PDF">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                CV
+              </a>
+            </div>
+
+            <div class="hero-stats" aria-label="Key statistics">
+              <div class="stat-item">
+                <div class="hero-stat-num" data-count="8.9" data-decimal="true">0</div>
+                <div class="hero-stat-label">GPA / 10</div>
+              </div>
+              <div class="stat-item">
+                <div class="hero-stat-num" data-count="3" data-suffix="+">0</div>
+                <div class="hero-stat-label">Internships</div>
+              </div>
+              <div class="stat-item">
+                <div class="hero-stat-num" data-count="5" data-suffix="+">0</div>
+                <div class="hero-stat-label">CAD Tools</div>
+              </div>
+              <div class="stat-item">
+                <div class="hero-stat-num" data-count="2">0</div>
+                <div class="hero-stat-label">Languages</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Engineering schematic avatar -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-avatar">
+              <!-- Rotating outer dashed ring -->
+              <div class="avatar-ring-spin"></div>
+              <!-- Counter-rotating inner ring -->
+              <div class="avatar-ring-spin-rev"></div>
+
+              <svg class="avatar-schematic" viewBox="0 0 280 380" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <pattern id="schem-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#fff" stroke-width="0.4" opacity="0.1"/>
+                  </pattern>
+                  <clipPath id="schem-clip">
+                    <rect width="280" height="380"/>
+                  </clipPath>
+                  <radialGradient id="schem-glow" cx="50%" cy="49%" r="35%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Grid -->
+                <rect width="280" height="380" fill="url(#schem-grid)"/>
+                <!-- Glow center -->
+                <rect width="280" height="380" fill="url(#schem-glow)"/>
+
+                <!-- Outer border -->
+                <rect x="10" y="10" width="260" height="360" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.6"/>
+
+                <!-- Corner brackets TL -->
+                <path d="M 0 36 L 0 0 L 36 0" fill="none" stroke="rgba(77,159,255,0.9)" stroke-width="1.8" stroke-linejoin="miter"/>
+                <!-- TR -->
+                <path d="M 244 0 L 280 0 L 280 36" fill="none" stroke="rgba(77,159,255,0.9)" stroke-width="1.8"/>
+                <!-- BL -->
+                <path d="M 0 344 L 0 380 L 36 380" fill="none" stroke="rgba(77,159,255,0.9)" stroke-width="1.8"/>
+                <!-- BR -->
+                <path d="M 244 380 L 280 380 L 280 344" fill="none" stroke="rgba(77,159,255,0.9)" stroke-width="1.8"/>
+
+                <!-- Outer circle (dashed) -->
+                <circle cx="140" cy="186" r="98" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-dasharray="5 9"/>
+                <!-- Mid circle -->
+                <circle cx="140" cy="186" r="72" fill="none" stroke="rgba(77,159,255,0.22)" stroke-width="0.6"/>
+
+                <!-- Crosshair lines -->
+                <line x1="25" y1="186" x2="255" y2="186" stroke="rgba(255,255,255,0.15)" stroke-width="0.6"/>
+                <line x1="140" y1="78" x2="140" y2="294" stroke="rgba(255,255,255,0.15)" stroke-width="0.6"/>
+
+                <!-- Center crosshair marks -->
+                <line x1="132" y1="186" x2="148" y2="186" stroke="rgba(77,159,255,0.95)" stroke-width="1.2" opacity="0.95"/>
+                <line x1="140" y1="178" x2="140" y2="194" stroke="rgba(77,159,255,0.95)" stroke-width="1.2" opacity="0.95"/>
+                <circle cx="140" cy="186" r="3" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.8" opacity="0.7"/>
+
+                <!-- Major tick marks at N/S/E/W -->
+                <line x1="140" y1="88" x2="140" y2="76" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" opacity="0.65"/>
+                <line x1="238" y1="186" x2="250" y2="186" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" opacity="0.65"/>
+                <line x1="140" y1="284" x2="140" y2="296" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" opacity="0.65"/>
+                <line x1="42" y1="186" x2="30" y2="186" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" opacity="0.65"/>
+
+                <!-- Minor ticks at 45° intervals -->
+                <line x1="209" y1="117" x2="214" y2="112" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" opacity="0.4"/>
+                <line x1="209" y1="255" x2="214" y2="260" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" opacity="0.4"/>
+                <line x1="71" y1="255" x2="66" y2="260" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" opacity="0.4"/>
+                <line x1="71" y1="117" x2="66" y2="112" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" opacity="0.4"/>
+
+                <!-- Data labels -->
+                <text x="16" y="22" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="rgba(255,255,255,0.35)" letter-spacing="0.08em">v2025.1</text>
+                <text x="196" y="22" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="rgba(255,255,255,0.35)" letter-spacing="0.08em">MECH.ENG</text>
+                <text x="16" y="369" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(255,255,255,0.28)">45.42°N 75.69°W</text>
+                <text x="207" y="369" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(255,255,255,0.28)">uOttawa</text>
+
+                <!-- Side dimension lines -->
+                <line x1="10" y1="50" x2="10" y2="322" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+                <line x1="6" y1="50" x2="14" y2="50" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+                <line x1="6" y1="322" x2="14" y2="322" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+                <text x="4" y="190" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(255,255,255,0.25)" transform="rotate(-90, 4, 190)">272mm</text>
+
+                <!-- Horizontal dimension -->
+                <line x1="40" y1="370" x2="240" y2="370" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+                <line x1="40" y1="366" x2="40" y2="374" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+                <line x1="240" y1="366" x2="240" y2="374" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+                <text x="140" y="378" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(255,255,255,0.25)">200mm</text>
+
+                <!-- Main monogram -->
+                <text x="140" y="212" text-anchor="middle"
+                      font-family="Barlow Condensed,sans-serif" font-size="96"
+                      fill="rgba(255,255,255,0.88)" font-weight="900" letter-spacing="-0.04em" opacity="1">IH</text>
+
+                <!-- Animated scan line -->
+                <line class="schem-scan" x1="0" y1="10" x2="280" y2="10" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" clip-path="url(#schem-clip)"/>
+                <!-- Scan glow -->
+                <line class="schem-scan-glow" x1="0" y1="10" x2="280" y2="10" stroke="rgba(255,255,255,0.08)" stroke-width="12" clip-path="url(#schem-clip)"/>
+              </svg>
+
+              <div class="hero-avatar-overlay"></div>
+
+              <div class="hero-avatar-tag">
+                <div class="hero-avatar-tag-label">Current Status</div>
+                <div class="hero-avatar-tag-value">
+                  <span class="tag-dot" aria-hidden="true"></span>Intern @ Velan Inc.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ MARQUEE ══════════════════════════════ -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-fade-l"></div>
+      <div class="marquee-fade-r"></div>
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>SolidWorks</span><span class="mdot">✦</span>
+          <span>AutoCAD</span><span class="mdot">✦</span>
+          <span>Creo Parametric</span><span class="mdot">✦</span>
+          <span>Windchill PLM</span><span class="mdot">✦</span>
+          <span>ASME Standards</span><span class="mdot">✦</span>
+          <span>Formula SAE</span><span class="mdot">✦</span>
+          <span>Python · MATLAB</span><span class="mdot">✦</span>
+          <span>GD&amp;T</span><span class="mdot">✦</span>
+          <span>Valve Systems</span><span class="mdot">✦</span>
+          <span>Precision Machining</span><span class="mdot">✦</span>
+          <span>Onshape</span><span class="mdot">✦</span>
+          <span>uOttawa Motorsports</span><span class="mdot">✦</span>
+          <!-- duplicate for loop -->
+          <span>SolidWorks</span><span class="mdot">✦</span>
+          <span>AutoCAD</span><span class="mdot">✦</span>
+          <span>Creo Parametric</span><span class="mdot">✦</span>
+          <span>Windchill PLM</span><span class="mdot">✦</span>
+          <span>ASME Standards</span><span class="mdot">✦</span>
+          <span>Formula SAE</span><span class="mdot">✦</span>
+          <span>Python · MATLAB</span><span class="mdot">✦</span>
+          <span>GD&amp;T</span><span class="mdot">✦</span>
+          <span>Valve Systems</span><span class="mdot">✦</span>
+          <span>Precision Machining</span><span class="mdot">✦</span>
+          <span>Onshape</span><span class="mdot">✦</span>
+          <span>uOttawa Motorsports</span><span class="mdot">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ ABOUT ══════════════════════════════ -->
+    <section id="about" aria-label="About section">
+      <div class="section-bg-num" aria-hidden="true">01</div>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Who I Am</p>
+          <h2 class="section-title">About</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal reveal-delay-1">
+            <p>
+              I'm a <strong>Mechanical Engineering student</strong> at the University of Ottawa (Engineering Management &amp; Entrepreneurship option), maintaining a <strong>GPA of 8.9/10</strong> while gaining real-world experience across construction, automotive, and industrial equipment sectors.
+            </p>
+            <p>
+              My work spans from <strong>field inspections and preventive maintenance</strong> at VINCI Construction to <strong>precision machining</strong> and CAD design. I'm equally comfortable interpreting ASME standards on the shop floor as I am producing 3D assemblies in SolidWorks or Creo.
+            </p>
+            <p>
+              Currently interning at <strong>Velan Inc.</strong> in Montreal, working on mechanical design engineering for industrial valve systems — applying standards like ASME B16.5, B16.34, and Creo/Windchill workflows in a regulated manufacturing environment.
+            </p>
+            <p>
+              Member of <strong>uOttawa Motorsports</strong> (Formula SAE), where I contributed to race car design and prototype assembly. I thrive in multidisciplinary teams where precision, documentation, and execution matter.
+            </p>
+
+            <div class="about-langs" style="margin-top:2rem;">
+              <div class="lang-item">
+                <div class="lang-label"><span>English</span><span>Native / Professional</span></div>
+                <div class="lang-bar"><div class="lang-fill" data-width="95"></div></div>
+              </div>
+              <div class="lang-item" style="margin-top:0.75rem;">
+                <div class="lang-label"><span>French</span><span>Professional</span></div>
+                <div class="lang-bar"><div class="lang-fill" data-width="80"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-details reveal reveal-delay-2">
+            <div class="about-detail-item">
+              <span class="about-detail-label">Location</span>
+              <span class="about-detail-value">Ottawa, ON · Montréal, QC</span>
+            </div>
+            <div class="about-detail-item">
+              <span class="about-detail-label">Email</span>
+              <span class="about-detail-value">hissa035@uottawa.ca</span>
+            </div>
+            <div class="about-detail-item">
+              <span class="about-detail-label">Phone</span>
+              <span class="about-detail-value">+1 506-233-8384</span>
+            </div>
+            <div class="about-detail-item">
+              <span class="about-detail-label">University</span>
+              <span class="about-detail-value">University of Ottawa</span>
+            </div>
+            <div class="about-detail-item">
+              <span class="about-detail-label">Program</span>
+              <span class="about-detail-value">B.Sc. Mechanical Engineering</span>
+            </div>
+            <div class="about-detail-item">
+              <span class="about-detail-label">GPA</span>
+              <span class="about-detail-value">8.9 / 10</span>
+            </div>
+            <div class="about-detail-item">
+              <span class="about-detail-label">Current Role</span>
+              <span class="about-detail-value">Mech. Design Intern @ Velan Inc.</span>
+            </div>
+            <div class="about-detail-item">
+              <span class="about-detail-label">Availability</span>
+              <span class="about-detail-value">Open to opportunities</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ SKILLS ══════════════════════════════ -->
+    <section id="skills" aria-label="Skills section">
+      <div class="section-bg-num" aria-hidden="true">02</div>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Capabilities</p>
+          <h2 class="section-title">Skills</h2>
+        </div>
+        <div class="skills-grid">
+
+          <div class="skill-category reveal reveal-delay-1">
+            <div class="skill-cat-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="skill-cat-label">CAD &amp; Technical Drawings</div>
+            <div class="skill-tags">
+              <span class="skill-tag">SolidWorks</span>
+              <span class="skill-tag">AutoCAD</span>
+              <span class="skill-tag">Creo</span>
+              <span class="skill-tag">Onshape</span>
+              <span class="skill-tag">GD&amp;T</span>
+              <span class="skill-tag">3D Assemblies</span>
+              <span class="skill-tag">2D Drawings</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal reveal-delay-2">
+            <div class="skill-cat-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="skill-cat-label">Engineering Standards</div>
+            <div class="skill-tags">
+              <span class="skill-tag">ASME B16.5</span>
+              <span class="skill-tag">ASME B16.10</span>
+              <span class="skill-tag">ASME B16.25</span>
+              <span class="skill-tag">ASME B16.34</span>
+              <span class="skill-tag">Technical Specs</span>
+              <span class="skill-tag">BOM</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal reveal-delay-3">
+            <div class="skill-cat-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <div class="skill-cat-label">PLM &amp; Documentation</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Windchill</span>
+              <span class="skill-tag">VDM</span>
+              <span class="skill-tag">Technical Reporting</span>
+              <span class="skill-tag">Drawing Interpretation</span>
+              <span class="skill-tag">Component Lists</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal reveal-delay-1">
+            <div class="skill-cat-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+            </div>
+            <div class="skill-cat-label">Mechanical Systems</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Equipment Inspection</span>
+              <span class="skill-tag">Preventive Maintenance</span>
+              <span class="skill-tag">System Analysis</span>
+              <span class="skill-tag">Piping Layouts</span>
+              <span class="skill-tag">Valve Systems</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal reveal-delay-2">
+            <div class="skill-cat-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div class="skill-cat-label">Manufacturing</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Lathe / Turning</span>
+              <span class="skill-tag">Drilling</span>
+              <span class="skill-tag">Boring</span>
+              <span class="skill-tag">Chamfering</span>
+              <span class="skill-tag">Dimensional Inspection</span>
+              <span class="skill-tag">Aluminum Machining</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal reveal-delay-3">
+            <div class="skill-cat-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div class="skill-cat-label">Programming &amp; Data</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">MATLAB</span>
+              <span class="skill-tag">C / C++</span>
+              <span class="skill-tag">Excel VBA</span>
+              <span class="skill-tag">Microsoft Office</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ PROJECTS ══════════════════════════════ -->
+    <section id="projects" aria-label="Engineering Projects section">
+      <div class="section-bg-num" aria-hidden="true">03</div>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Engineering Work</p>
+          <h2 class="section-title">Projects</h2>
+        </div>
+        <div class="projects-grid">
+
+          <!-- Featured: Desk Lamp -->
+          <article class="project-card featured tilt-card reveal" aria-label="Innovative Desk Lamp project">
+            <div class="project-img project-img-render" style="background: #0d0f12;">
+              <div class="render-grid render-grid-fill">
+                <figure class="render-shot">
+                  <img src="assets/desklamp-team.jpg" alt="Project team presenting the desk lamp at the design competition, with the project poster board and the lamp prototype on the display table" decoding="async">
+                  <figcaption>DESIGN COMPETITION</figcaption>
+                </figure>
+              </div>
+              <div class="project-img-overlay">
+                <div class="project-img-icon">View Project</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-number">01 / FEATURED</div>
+              <h3 class="project-title">Innovative Desk Lamp</h3>
+              <span class="project-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                1st Place · Design Competition
+              </span>
+              <p class="project-desc">
+                Led a five-member team to design and develop an award-winning smart desk lamp for professional environments. The system automatically adjusts light intensity based on ambient conditions and integrates a voice-activated warning LED to manage noise levels in shared workspaces.
+              </p>
+              <div class="project-tech">
+                <span>Team Design</span>
+                <span>Embedded Systems</span>
+                <span>Sensor Integration</span>
+                <span>Voice Activation</span>
+                <span>Ambient Control</span>
+              </div>
+              <div class="project-links">
+                <span class="project-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  Award-winning design — 1st Place
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Scissor Jack -->
+          <article class="project-card tilt-card reveal reveal-delay-1" aria-label="Scissor Car Jack project">
+            <div class="project-img project-img-render" style="background: #0d0f12;">
+              <div class="render-grid render-grid-fill">
+                <figure class="render-shot">
+                  <img src="assets/scissor-jack.jpg" alt="Scissor car jack 3D assembly in SolidWorks — threaded lead screw, linkage arms, hex fasteners and base plate" decoding="async">
+                  <figcaption>3D ASSEMBLY</figcaption>
+                </figure>
+              </div>
+              <div class="project-img-overlay">
+                <div class="project-img-icon">SolidWorks</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-number">02</div>
+              <h3 class="project-title">Scissor Car Jack</h3>
+              <p class="project-desc">
+                Designed a full mechanical lifting system — a scissor jack capable of safely lifting a passenger vehicle. Full 3D CAD assembly in SolidWorks including screw mechanism, arms, and base. Performed load analysis, torque calculations, safety factors, and motion simulation.
+              </p>
+              <div class="project-tech">
+                <span>SolidWorks</span>
+                <span>Load Analysis</span>
+                <span>Torque Calc.</span>
+                <span>Motion Simulation</span>
+                <span>Safety Factors</span>
+              </div>
+              <div class="project-links">
+                <span class="project-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+                  Full 3D Assembly
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Precision Machining -->
+          <article class="project-card tilt-card reveal reveal-delay-3" aria-label="Precision Machining project">
+            <div class="project-img project-img-render" style="background: #0d0f12;">
+              <svg class="project-pattern" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <pattern id="p4" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="10" x2="20" y2="10" stroke="rgba(255,255,255,0.3)" stroke-width="0.4" opacity="0.28"/>
+                  </pattern>
+                </defs>
+                <rect width="400" height="220" fill="url(#p4)"/>
+              </svg>
+              <div class="render-grid render-grid-photo">
+                <figure class="render-shot">
+                  <img src="assets/machining-lathe.jpg" alt="CX706ST bench lathe station at the CEED Manufacturing Training Centre with tooling board and technical drawing" decoding="async">
+                  <figcaption>LATHE</figcaption>
+                </figure>
+                <figure class="render-shot">
+                  <img src="assets/machining-keychain.jpg" alt="Turned aluminum keychain part with tapered skirt, stamped face detail and split ring" decoding="async">
+                  <figcaption>TURNED</figcaption>
+                </figure>
+                <figure class="render-shot">
+                  <img src="assets/machining-parts.jpg" alt="Two finished aluminum parts showing stepped diameters, chamfers and turned shoulders" decoding="async">
+                  <figcaption>STEPPED</figcaption>
+                </figure>
+                <figure class="render-shot">
+                  <img src="assets/machining-skull.jpg" alt="Close-up of a machined aluminum part showing boss, chamfer and knurled band detail" decoding="async">
+                  <figcaption>DETAIL</figcaption>
+                </figure>
+              </div>
+              <div class="project-img-overlay">
+                <div class="project-img-icon">CEED</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-number">03</div>
+              <h3 class="project-title">Precision Machining</h3>
+              <p class="project-desc">
+                Manufactured multiple aluminum components at the CEED Manufacturing Training Centre using conventional machining. Operated lathes performing turning, facing, drilling, boring, and chamfering. Interpreted technical drawings and performed dimensional inspection with strict tolerances.
+              </p>
+              <div class="project-tech">
+                <span>Lathe Operation</span>
+                <span>Turning &amp; Boring</span>
+                <span>Chamfering</span>
+                <span>Dim. Inspection</span>
+                <span>Aluminum</span>
+              </div>
+              <div class="project-links">
+                <span class="project-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  CEED Manufacturing Centre
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Swivel Pulley Block -->
+          <article class="project-card tilt-card reveal reveal-delay-1" aria-label="Swivel Pulley Block project">
+            <div class="project-img project-img-render" style="background: #0d0f12;">
+              <svg class="project-pattern" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <pattern id="p5" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <circle cx="30" cy="30" r="20" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+                    <circle cx="30" cy="30" r="10" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
+                    <circle cx="30" cy="30" r="3" fill="rgba(255,255,255,0.1)"/>
+                    <line x1="30" y1="10" x2="30" y2="50" stroke="rgba(255,255,255,0.05)" stroke-width="0.4"/>
+                    <line x1="10" y1="30" x2="50" y2="30" stroke="rgba(255,255,255,0.05)" stroke-width="0.4"/>
+                  </pattern>
+                </defs>
+                <rect width="400" height="220" fill="url(#p5)"/>
+              </svg>
+              <div class="render-grid">
+                <figure class="render-shot">
+                  <img src="assets/pulley-1.png" alt="Swivel pulley block — front elevation render showing hook, safety latch and side plate" decoding="async">
+                  <figcaption>FRONT ELEV.</figcaption>
+                </figure>
+                <figure class="render-shot">
+                  <img src="assets/pulley-2.png" alt="Swivel pulley block — isometric render showing grooved sheave and swivel joint" decoding="async">
+                  <figcaption>ISO VIEW</figcaption>
+                </figure>
+              </div>
+              <div class="project-img-overlay">
+                <div class="project-img-icon">Creo</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-number">04</div>
+              <h3 class="project-title">Swivel Pulley Block</h3>
+              <p class="project-desc">
+                Full 3D CAD assembly of a single-sheave swivel pulley block in Creo Parametric. Features a polished stainless steel swivel hook with safety latch, grooved sheave, side plates, and hex fasteners — modeled with precise tolerances and rendered with photorealistic material appearances.
+              </p>
+              <div class="project-tech">
+                <span>Creo Parametric</span>
+                <span>3D Assembly</span>
+                <span>Swivel Mechanism</span>
+                <span>Material Render</span>
+                <span>Fastener Design</span>
+              </div>
+              <div class="project-links">
+                <span class="project-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+                  Full 3D Assembly
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flanged Elbow with Integrated Tone Ring -->
+          <article class="project-card tilt-card reveal reveal-delay-2" aria-label="Flanged Elbow with Integrated Tone Ring project">
+            <div class="project-img project-img-render" style="background: #0d0f12;">
+              <svg class="project-pattern" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <pattern id="p6" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M0 40 Q0 0 40 0" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+                    <circle cx="0" cy="0" r="2" fill="rgba(255,255,255,0.08)"/>
+                  </pattern>
+                </defs>
+                <rect width="400" height="220" fill="url(#p6)"/>
+              </svg>
+              <div class="render-grid render-grid-single">
+                <figure class="render-shot">
+                  <img src="assets/flanged-elbow-1.jpg" alt="Flanged elbow with integrated tone ring — isometric render showing bolted flange, swept elbow, gusset web and lobed tone ring" decoding="async">
+                  <figcaption>ISO VIEW</figcaption>
+                </figure>
+              </div>
+              <div class="project-img-overlay">
+                <div class="project-img-icon">Creo</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-number">05</div>
+              <h3 class="project-title">Flanged Elbow &amp; Tone Ring</h3>
+              <p class="project-desc">
+                Single-piece cast elbow modeled in Creo Parametric, combining a six-bolt mounting flange with a swept 90° bend and an integrated four-lobe tone ring. Includes a triangular gusset web for bending stiffness, counterbored fastener seats, and a through-bore sized for a sensor pickup.
+              </p>
+              <div class="project-tech">
+                <span>Creo Parametric</span>
+                <span>Swept Geometry</span>
+                <span>Flange Design</span>
+                <span>Tone Ring</span>
+                <span>Gusset Reinforcement</span>
+              </div>
+              <div class="project-links">
+                <span class="project-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9"/><circle cx="12" cy="12" r="3"/><path d="M12 21a9 9 0 0 0 9-9"/></svg>
+                  Single-Piece Casting
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Eight-Legged Spy Crab Robot -->
+          <article class="project-card tilt-card reveal reveal-delay-3" aria-label="Eight-Legged Spy Crab Robot project">
+            <div class="project-img project-img-render" style="background: #0d0f12;">
+              <svg class="project-pattern" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <pattern id="p7" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="24" y2="0" stroke="rgba(255,255,255,0.08)" stroke-width="0.4"/>
+                    <line x1="0" y1="0" x2="0" y2="24" stroke="rgba(255,255,255,0.08)" stroke-width="0.4"/>
+                  </pattern>
+                </defs>
+                <rect width="400" height="220" fill="url(#p7)"/>
+              </svg>
+              <div class="render-grid render-grid-blueprint">
+                <figure class="render-shot">
+                  <img src="assets/crabe-assembly.jpg" alt="Spy crab robot general assembly drawing — isometric view, D-D and E-E sections, detail view and bill of materials" decoding="async">
+                  <figcaption>GA + BOM</figcaption>
+                </figure>
+                <figure class="render-shot">
+                  <img src="assets/crabe-leg.jpg" alt="Leg assembly drawing — Klann-inspired linkage with bevel gear housing and exploded balloon callouts" decoding="async">
+                  <figcaption>LEG ASSY</figcaption>
+                </figure>
+              </div>
+              <div class="project-img-overlay">
+                <div class="project-img-icon">Crab</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-number">06</div>
+              <h3 class="project-title">Eight-Legged Spy Crab Robot</h3>
+              <p class="project-desc">
+A laterally-walking robot carried on eight Klann-inspired leg linkages, driven from one belt-fed shaft through bevel gear sets. Steering comes from a stride-length differential between the front and rear leg groups rather than a speed differential — a pivot lever retimes one half of the gait. A self-righting subsystem deploys two crank-slider arms symmetrically from a single motor.
+              </p>
+              <div class="project-tech">
+                <span>Linkage Synthesis</span>
+                <span>MotionGen</span>
+                <span>Bevel Gear Drive</span>
+                <span>Crank-Slider</span>
+                <span>ASME Y14.5</span>
+              </div>
+              <div class="project-links">
+                <span class="project-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                  Team of 4 — Drawing Package
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ EXPERIENCE ══════════════════════════════ -->
+    <section id="experience" aria-label="Professional Experience section">
+      <div class="section-bg-num" aria-hidden="true">04</div>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Career</p>
+          <h2 class="section-title">Experience</h2>
+        </div>
+
+        <div class="timeline">
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date">May 2026 — Present</span>
+              <span class="timeline-company">· Velan Inc., Montréal, QC</span>
+            </div>
+            <h3 class="timeline-role">Mechanical Design Intern</h3>
+            <ul class="timeline-desc">
+              <li>Performing 3D modeling and detailed design of industrial valve components — ball, gate, and butterfly — in Creo Parametric, in accordance with ASME, API, and MSS standards</li>
+              <li>Preparing manufacturing drawings including GD&amp;T, tolerance stack-up analyses, and bills of materials</li>
+              <li>Collaborating with R&amp;D, manufacturing, and quality teams to resolve technical issues and improve product documentation</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item reveal reveal-delay-1">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date">May 2026 — Present</span>
+              <span class="timeline-company">· University of Ottawa · Remote</span>
+            </div>
+            <h3 class="timeline-role">Undergraduate Research Assistant</h3>
+            <ul class="timeline-desc">
+              <li>Designing and building a bobbin system for automated yarn winding, supporting 3D topology-optimized polymer matrix composite (PMC) fabrication with continuous carbon yarns</li>
+              <li>Assisting in the design of demonstrator parts and guide surface supports for dual-robot yarn placement</li>
+              <li>Developing robotic simulations in ROS and Gazebo to model and validate automated yarn winding sequences</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item reveal reveal-delay-2">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date">May — Aug 2025</span>
+              <span class="timeline-company">· VINCI Construction</span>
+            </div>
+            <h3 class="timeline-role">Student Project Coordinator</h3>
+            <ul class="timeline-desc">
+              <li>Inspected and monitored heavy equipment — generators, pumps, hydraulic systems — on active construction sites, identifying failures and reducing downtime through corrective action plans</li>
+              <li>Applied 5S and Lean Maintenance principles to optimize maintenance schedules and improve equipment reliability</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ EDUCATION ══════════════════════════════ -->
+    <section id="education" aria-label="Education section">
+      <div class="section-bg-num" aria-hidden="true">05</div>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Academic Background</p>
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <div class="education-card reveal reveal-delay-1">
+          <div>
+            <div class="education-school">University of Ottawa</div>
+            <h3 class="education-degree">B.Sc. Mechanical Engineering</h3>
+            <p class="education-option">Engineering Management &amp; Entrepreneurship Option</p>
+          </div>
+          <div class="education-gpa">
+            <div class="education-gpa-num">8.9</div>
+            <div class="education-gpa-label">GPA / 10</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+          <div class="skill-category reveal reveal-delay-2">
+            <div class="skill-cat-label">Certifications</div>
+            <div class="skill-tags">
+              <span class="skill-tag">PIX Certification</span>
+              <span class="skill-tag">Digital Skills</span>
+              <span class="skill-tag">Data Analysis</span>
+              <span class="skill-tag">Info. Systems Security</span>
+            </div>
+          </div>
+          <div class="skill-category reveal reveal-delay-3">
+            <div class="skill-cat-label">Activities</div>
+            <div class="skill-tags">
+              <span class="skill-tag">uOttawa Motorsports</span>
+              <span class="skill-tag">Formula SAE</span>
+              <span class="skill-tag">Design Competition</span>
+              <span class="skill-tag">1st Place — Desk Lamp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ CONTACT ══════════════════════════════ -->
+    <section id="contact" aria-label="Contact section">
+      <div class="section-bg-num" aria-hidden="true">06</div>
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="section-label">Get In Touch</p>
+            <h2 class="contact-headline">Let's<br/><span>Build</span><br/>Together.</h2>
+
+            <a href="mailto:hissa035@uottawa.ca" class="contact-email-link" aria-label="Send email to Issaka Hamdan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              hissa035@uottawa.ca
+            </a>
+
+            <div class="contact-socials">
+              <a href="https://www.linkedin.com/in/hamdan-issaka" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn profile">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </a>
+              <a href="tel:+15062338384" class="social-link" aria-label="Call Issaka">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.14h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.7a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+                +1 506-233-8384
+              </a>
+              <a href="assets/Issaka_Hamdan_CV.pdf" download="Issaka_Hamdan_CV.pdf" class="social-link" aria-label="Download CV as PDF">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download CV
+              </a>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-2">
+            <!-- The form composes an email in the visitor's mail client.
+                 TO SWITCH TO A REAL BACKEND (recommended once deployed):
+                 sign up at formspree.io, then set
+                   data-endpoint="https://formspree.io/f/YOUR_ID"
+                 on the <form> below. The script posts to it automatically
+                 and the mailto path is skipped. Nothing else to change. -->
+            <form class="contact-form" id="contactForm" data-endpoint="" aria-label="Contact form">
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Name</label>
+                <input class="form-input" id="contact-name" type="text" name="name" placeholder="Your full name" required aria-required="true" autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email</label>
+                <input class="form-input" id="contact-email" type="email" name="email" placeholder="your@email.com" required aria-required="true" autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Message</label>
+                <textarea class="form-textarea" id="contact-message" name="message" placeholder="Tell me about the role or opportunity…" required aria-required="true"></textarea>
+              </div>
+              <button type="submit" class="btn-primary magnetic" style="width:100%; justify-content:center;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Send Message
+              </button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-copy">© <span id="footerYear">2026</span> Issaka Hamdan · Ottawa, ON · Montréal, QC</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#hero">Top</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="assets/Issaka_Hamdan_CV.pdf" download="Issaka_Hamdan_CV.pdf">CV</a>
+        <a href="mailto:hissa035@uottawa.ca">Email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Local dev tooling — the PowerShell preview server and machine-specific
+# settings. GitHub Pages serves the static files directly; none of this
+# is needed (or safe) to publish.
+.claude/
+
+# Stale copy of an earlier version of the site. Kept on disk as a backup,
+# but publishing it would expose an outdated site as a downloadable zip.
+files.zip
+
+# OS / editor noise
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*.swp
+.vscode/
+.idea/
