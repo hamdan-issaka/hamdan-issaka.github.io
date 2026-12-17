@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Mechanical Engineering student at uOttawa. CAD, machining and technical documentation." />
   <meta name="twitter:image" content="https://hamdan-issaka.github.io/assets/og-cover.png" />
 
-  <meta name="theme-color" content="#08090C" />
+  <meta name="theme-color" content="#FFFFFF" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -124,7 +124,7 @@
 
             <div class="hero-stats" aria-label="Key statistics">
               <div class="stat-item">
-                <div class="hero-stat-num" data-count="8.9" data-decimal="true">0</div>
+                <div class="hero-stat-num" data-count="8.8" data-decimal="true">0</div>
                 <div class="hero-stat-label">GPA / 10</div>
               </div>
               <div class="stat-item">
@@ -144,7 +144,10 @@
 
           <!-- Engineering schematic avatar -->
           <div class="hero-visual" aria-hidden="true">
+            <!-- The card tilts as one body; the layers inside sit at
+                 different depths, so they slide past each other. -->
             <div class="hero-avatar">
+             <div class="avatar-3d" id="avatar3d">
               <!-- Rotating outer dashed ring -->
               <div class="avatar-ring-spin"></div>
               <!-- Counter-rotating inner ring -->
@@ -153,14 +156,14 @@
               <svg class="avatar-schematic" viewBox="0 0 280 380" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <pattern id="schem-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#fff" stroke-width="0.4" opacity="0.1"/>
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0F141A" stroke-width="0.4" opacity="0.1"/>
                   </pattern>
                   <clipPath id="schem-clip">
                     <rect width="280" height="380"/>
                   </clipPath>
                   <radialGradient id="schem-glow" cx="50%" cy="49%" r="35%">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
-                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#A4552F" stop-opacity="0.07"/>
+                    <stop offset="100%" stop-color="#A4552F" stop-opacity="0"/>
                   </radialGradient>
                 </defs>
 
@@ -170,80 +173,83 @@
                 <rect width="280" height="380" fill="url(#schem-glow)"/>
 
                 <!-- Outer border -->
-                <rect x="10" y="10" width="260" height="360" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.6"/>
+                <rect x="10" y="10" width="260" height="360" fill="none" stroke="rgba(15,20,26,0.16)" stroke-width="0.6"/>
 
                 <!-- Corner brackets TL -->
-                <path d="M 0 36 L 0 0 L 36 0" fill="none" stroke="rgba(77,159,255,0.9)" stroke-width="1.8" stroke-linejoin="miter"/>
+                <path d="M 0 36 L 0 0 L 36 0" fill="none" stroke="rgba(164,85,47,0.9)" stroke-width="1.8" stroke-linejoin="miter"/>
                 <!-- TR -->
-                <path d="M 244 0 L 280 0 L 280 36" fill="none" stroke="rgba(77,159,255,0.9)" stroke-width="1.8"/>
+                <path d="M 244 0 L 280 0 L 280 36" fill="none" stroke="rgba(164,85,47,0.9)" stroke-width="1.8"/>
                 <!-- BL -->
-                <path d="M 0 344 L 0 380 L 36 380" fill="none" stroke="rgba(77,159,255,0.9)" stroke-width="1.8"/>
+                <path d="M 0 344 L 0 380 L 36 380" fill="none" stroke="rgba(164,85,47,0.9)" stroke-width="1.8"/>
                 <!-- BR -->
-                <path d="M 244 380 L 280 380 L 280 344" fill="none" stroke="rgba(77,159,255,0.9)" stroke-width="1.8"/>
+                <path d="M 244 380 L 280 380 L 280 344" fill="none" stroke="rgba(164,85,47,0.9)" stroke-width="1.8"/>
 
                 <!-- Outer circle (dashed) -->
-                <circle cx="140" cy="186" r="98" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.8" stroke-dasharray="5 9"/>
+                <circle cx="140" cy="186" r="98" fill="none" stroke="rgba(15,20,26,0.13)" stroke-width="0.8" stroke-dasharray="5 9"/>
                 <!-- Mid circle -->
-                <circle cx="140" cy="186" r="72" fill="none" stroke="rgba(77,159,255,0.22)" stroke-width="0.6"/>
+                <circle cx="140" cy="186" r="72" fill="none" stroke="rgba(164,85,47,0.22)" stroke-width="0.6"/>
 
                 <!-- Crosshair lines -->
-                <line x1="25" y1="186" x2="255" y2="186" stroke="rgba(255,255,255,0.15)" stroke-width="0.6"/>
-                <line x1="140" y1="78" x2="140" y2="294" stroke="rgba(255,255,255,0.15)" stroke-width="0.6"/>
+                <line x1="25" y1="186" x2="255" y2="186" stroke="rgba(15,20,26,0.16)" stroke-width="0.6"/>
+                <line x1="140" y1="78" x2="140" y2="294" stroke="rgba(15,20,26,0.16)" stroke-width="0.6"/>
 
                 <!-- Center crosshair marks -->
-                <line x1="132" y1="186" x2="148" y2="186" stroke="rgba(77,159,255,0.95)" stroke-width="1.2" opacity="0.95"/>
-                <line x1="140" y1="178" x2="140" y2="194" stroke="rgba(77,159,255,0.95)" stroke-width="1.2" opacity="0.95"/>
-                <circle cx="140" cy="186" r="3" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.8" opacity="0.7"/>
+                <line x1="132" y1="186" x2="148" y2="186" stroke="rgba(164,85,47,0.95)" stroke-width="1.2" opacity="0.95"/>
+                <line x1="140" y1="178" x2="140" y2="194" stroke="rgba(164,85,47,0.95)" stroke-width="1.2" opacity="0.95"/>
+                <circle cx="140" cy="186" r="3" fill="none" stroke="rgba(15,20,26,0.45)" stroke-width="0.8" opacity="0.7"/>
 
                 <!-- Major tick marks at N/S/E/W -->
-                <line x1="140" y1="88" x2="140" y2="76" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" opacity="0.65"/>
-                <line x1="238" y1="186" x2="250" y2="186" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" opacity="0.65"/>
-                <line x1="140" y1="284" x2="140" y2="296" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" opacity="0.65"/>
-                <line x1="42" y1="186" x2="30" y2="186" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" opacity="0.65"/>
+                <line x1="140" y1="88" x2="140" y2="76" stroke="rgba(15,20,26,0.45)" stroke-width="1.5" opacity="0.65"/>
+                <line x1="238" y1="186" x2="250" y2="186" stroke="rgba(15,20,26,0.45)" stroke-width="1.5" opacity="0.65"/>
+                <line x1="140" y1="284" x2="140" y2="296" stroke="rgba(15,20,26,0.45)" stroke-width="1.5" opacity="0.65"/>
+                <line x1="42" y1="186" x2="30" y2="186" stroke="rgba(15,20,26,0.45)" stroke-width="1.5" opacity="0.65"/>
 
                 <!-- Minor ticks at 45° intervals -->
-                <line x1="209" y1="117" x2="214" y2="112" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" opacity="0.4"/>
-                <line x1="209" y1="255" x2="214" y2="260" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" opacity="0.4"/>
-                <line x1="71" y1="255" x2="66" y2="260" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" opacity="0.4"/>
-                <line x1="71" y1="117" x2="66" y2="112" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" opacity="0.4"/>
+                <line x1="209" y1="117" x2="214" y2="112" stroke="rgba(15,20,26,0.30)" stroke-width="0.8" opacity="0.4"/>
+                <line x1="209" y1="255" x2="214" y2="260" stroke="rgba(15,20,26,0.30)" stroke-width="0.8" opacity="0.4"/>
+                <line x1="71" y1="255" x2="66" y2="260" stroke="rgba(15,20,26,0.30)" stroke-width="0.8" opacity="0.4"/>
+                <line x1="71" y1="117" x2="66" y2="112" stroke="rgba(15,20,26,0.30)" stroke-width="0.8" opacity="0.4"/>
 
                 <!-- Data labels -->
-                <text x="16" y="22" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="rgba(255,255,255,0.35)" letter-spacing="0.08em">v2025.1</text>
-                <text x="196" y="22" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="rgba(255,255,255,0.35)" letter-spacing="0.08em">MECH.ENG</text>
-                <text x="16" y="369" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(255,255,255,0.28)">45.42°N 75.69°W</text>
-                <text x="207" y="369" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(255,255,255,0.28)">uOttawa</text>
+                <text x="16" y="22" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="rgba(15,20,26,0.42)" letter-spacing="0.08em">v2025.1</text>
+                <text x="196" y="22" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="rgba(15,20,26,0.42)" letter-spacing="0.08em">MECH.ENG</text>
+                <text x="16" y="369" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(15,20,26,0.34)">45.42°N 75.69°W</text>
+                <text x="207" y="369" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(15,20,26,0.34)">uOttawa</text>
 
                 <!-- Side dimension lines -->
-                <line x1="10" y1="50" x2="10" y2="322" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
-                <line x1="6" y1="50" x2="14" y2="50" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
-                <line x1="6" y1="322" x2="14" y2="322" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
-                <text x="4" y="190" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(255,255,255,0.25)" transform="rotate(-90, 4, 190)">272mm</text>
+                <line x1="10" y1="50" x2="10" y2="322" stroke="rgba(15,20,26,0.11)" stroke-width="0.5"/>
+                <line x1="6" y1="50" x2="14" y2="50" stroke="rgba(15,20,26,0.20)" stroke-width="0.5"/>
+                <line x1="6" y1="322" x2="14" y2="322" stroke="rgba(15,20,26,0.20)" stroke-width="0.5"/>
+                <text x="4" y="190" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(15,20,26,0.30)" transform="rotate(-90, 4, 190)">272mm</text>
 
                 <!-- Horizontal dimension -->
-                <line x1="40" y1="370" x2="240" y2="370" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
-                <line x1="40" y1="366" x2="40" y2="374" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
-                <line x1="240" y1="366" x2="240" y2="374" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
-                <text x="140" y="378" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(255,255,255,0.25)">200mm</text>
+                <line x1="40" y1="370" x2="240" y2="370" stroke="rgba(15,20,26,0.11)" stroke-width="0.5"/>
+                <line x1="40" y1="366" x2="40" y2="374" stroke="rgba(15,20,26,0.20)" stroke-width="0.5"/>
+                <line x1="240" y1="366" x2="240" y2="374" stroke="rgba(15,20,26,0.20)" stroke-width="0.5"/>
+                <text x="140" y="378" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" fill="rgba(15,20,26,0.30)">200mm</text>
 
                 <!-- Main monogram -->
-                <text x="140" y="212" text-anchor="middle"
-                      font-family="Barlow Condensed,sans-serif" font-size="96"
-                      fill="rgba(255,255,255,0.88)" font-weight="900" letter-spacing="-0.04em" opacity="1">IH</text>
+                <!-- The monogram has left this drawing: it is now a
+                     DOM layer below, so it can sit forward in depth
+                     while the rest of the schematic stays flat. -->
 
                 <!-- Animated scan line -->
-                <line class="schem-scan" x1="0" y1="10" x2="280" y2="10" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" clip-path="url(#schem-clip)"/>
+                <line class="schem-scan" x1="0" y1="10" x2="280" y2="10" stroke="rgba(15,20,26,0.45)" stroke-width="1.5" clip-path="url(#schem-clip)"/>
                 <!-- Scan glow -->
-                <line class="schem-scan-glow" x1="0" y1="10" x2="280" y2="10" stroke="rgba(255,255,255,0.08)" stroke-width="12" clip-path="url(#schem-clip)"/>
+                <line class="schem-scan-glow" x1="0" y1="10" x2="280" y2="10" stroke="rgba(164,85,47,0.10)" stroke-width="12" clip-path="url(#schem-clip)"/>
               </svg>
+
+              <div class="avatar-mono">IH</div>
 
               <div class="hero-avatar-overlay"></div>
 
               <div class="hero-avatar-tag">
                 <div class="hero-avatar-tag-label">Current Status</div>
                 <div class="hero-avatar-tag-value">
-                  <span class="tag-dot" aria-hidden="true"></span>Intern @ Velan Inc.
+                  <span class="tag-dot" aria-hidden="true"></span>Co-op @ Ciena
                 </div>
               </div>
+             </div>
             </div>
           </div>
         </div>
@@ -296,13 +302,13 @@
         <div class="about-grid">
           <div class="about-text reveal reveal-delay-1">
             <p>
-              I'm a <strong>Mechanical Engineering student</strong> at the University of Ottawa (Engineering Management &amp; Entrepreneurship option), maintaining a <strong>GPA of 8.9/10</strong> while gaining real-world experience across construction, automotive, and industrial equipment sectors.
+              I'm a <strong>Mechanical Engineering student</strong> at the University of Ottawa (Engineering Management &amp; Entrepreneurship option), maintaining a <strong>GPA of 8.8/10</strong> while gaining real-world experience across construction, automotive, and industrial equipment sectors.
             </p>
             <p>
               My work spans from <strong>field inspections and preventive maintenance</strong> at VINCI Construction to <strong>precision machining</strong> and CAD design. I'm equally comfortable interpreting ASME standards on the shop floor as I am producing 3D assemblies in SolidWorks or Creo.
             </p>
             <p>
-              Currently interning at <strong>Velan Inc.</strong> in Montreal, working on mechanical design engineering for industrial valve systems — applying standards like ASME B16.5, B16.34, and Creo/Windchill workflows in a regulated manufacturing environment.
+              Currently on co-op at <strong>Ciena</strong> in Ottawa, doing mechanical design in R&amp;D for circuit packs and optical plugs — packaging, thermal paths and tolerances, where space and heat are the governing constraints.
             </p>
             <p>
               Member of <strong>uOttawa Motorsports</strong> (Formula SAE), where I contributed to race car design and prototype assembly. I thrive in multidisciplinary teams where precision, documentation, and execution matter.
@@ -343,11 +349,11 @@
             </div>
             <div class="about-detail-item">
               <span class="about-detail-label">GPA</span>
-              <span class="about-detail-value">8.9 / 10</span>
+              <span class="about-detail-value">8.8 / 10</span>
             </div>
             <div class="about-detail-item">
               <span class="about-detail-label">Current Role</span>
-              <span class="about-detail-value">Mech. Design Intern @ Velan Inc.</span>
+              <span class="about-detail-value">Mech. Design Co-op @ Ciena</span>
             </div>
             <div class="about-detail-item">
               <span class="about-detail-label">Availability</span>
@@ -472,7 +478,7 @@
 
           <!-- Featured: Desk Lamp -->
           <article class="project-card featured tilt-card reveal" aria-label="Innovative Desk Lamp project">
-            <div class="project-img project-img-render" style="background: #0d0f12;">
+            <div class="project-img project-img-render" style="background: var(--bg-2);">
               <div class="render-grid render-grid-fill">
                 <figure class="render-shot">
                   <img src="assets/desklamp-team.jpg" alt="Project team presenting the desk lamp at the design competition, with the project poster board and the lamp prototype on the display table" decoding="async">
@@ -511,7 +517,7 @@
 
           <!-- Scissor Jack -->
           <article class="project-card tilt-card reveal reveal-delay-1" aria-label="Scissor Car Jack project">
-            <div class="project-img project-img-render" style="background: #0d0f12;">
+            <div class="project-img project-img-render" style="background: var(--bg-2);">
               <div class="render-grid render-grid-fill">
                 <figure class="render-shot">
                   <img src="assets/scissor-jack.jpg" alt="Scissor car jack 3D assembly in SolidWorks — threaded lead screw, linkage arms, hex fasteners and base plate" decoding="async">
@@ -545,12 +551,12 @@
           </article>
 
           <!-- Precision Machining -->
-          <article class="project-card tilt-card reveal reveal-delay-3" aria-label="Precision Machining project">
-            <div class="project-img project-img-render" style="background: #0d0f12;">
+          <article class="project-card tilt-card is-wide reveal reveal-delay-3" aria-label="Precision Machining project">
+            <div class="project-img project-img-render" style="background: var(--bg-2);">
               <svg class="project-pattern" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                   <pattern id="p4" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <line x1="0" y1="10" x2="20" y2="10" stroke="rgba(255,255,255,0.3)" stroke-width="0.4" opacity="0.28"/>
+                    <line x1="0" y1="10" x2="20" y2="10" stroke="rgba(15,20,26,0.30)" stroke-width="0.4" opacity="0.28"/>
                   </pattern>
                 </defs>
                 <rect width="400" height="220" fill="url(#p4)"/>
@@ -601,15 +607,15 @@
 
           <!-- Swivel Pulley Block -->
           <article class="project-card tilt-card reveal reveal-delay-1" aria-label="Swivel Pulley Block project">
-            <div class="project-img project-img-render" style="background: #0d0f12;">
+            <div class="project-img project-img-render" style="background: var(--bg-2);">
               <svg class="project-pattern" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                   <pattern id="p5" width="60" height="60" patternUnits="userSpaceOnUse">
-                    <circle cx="30" cy="30" r="20" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
-                    <circle cx="30" cy="30" r="10" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
-                    <circle cx="30" cy="30" r="3" fill="rgba(255,255,255,0.1)"/>
-                    <line x1="30" y1="10" x2="30" y2="50" stroke="rgba(255,255,255,0.05)" stroke-width="0.4"/>
-                    <line x1="10" y1="30" x2="50" y2="30" stroke="rgba(255,255,255,0.05)" stroke-width="0.4"/>
+                    <circle cx="30" cy="30" r="20" fill="none" stroke="rgba(15,20,26,0.13)" stroke-width="0.5"/>
+                    <circle cx="30" cy="30" r="10" fill="none" stroke="rgba(15,20,26,0.09)" stroke-width="0.5"/>
+                    <circle cx="30" cy="30" r="3" fill="rgba(15,20,26,0.11)"/>
+                    <line x1="30" y1="10" x2="30" y2="50" stroke="rgba(15,20,26,0.07)" stroke-width="0.4"/>
+                    <line x1="10" y1="30" x2="50" y2="30" stroke="rgba(15,20,26,0.07)" stroke-width="0.4"/>
                   </pattern>
                 </defs>
                 <rect width="400" height="220" fill="url(#p5)"/>
@@ -652,12 +658,12 @@
 
           <!-- Flanged Elbow with Integrated Tone Ring -->
           <article class="project-card tilt-card reveal reveal-delay-2" aria-label="Flanged Elbow with Integrated Tone Ring project">
-            <div class="project-img project-img-render" style="background: #0d0f12;">
+            <div class="project-img project-img-render" style="background: var(--bg-2);">
               <svg class="project-pattern" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                   <pattern id="p6" width="40" height="40" patternUnits="userSpaceOnUse">
-                    <path d="M0 40 Q0 0 40 0" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
-                    <circle cx="0" cy="0" r="2" fill="rgba(255,255,255,0.08)"/>
+                    <path d="M0 40 Q0 0 40 0" fill="none" stroke="rgba(15,20,26,0.11)" stroke-width="0.5"/>
+                    <circle cx="0" cy="0" r="2" fill="rgba(15,20,26,0.09)"/>
                   </pattern>
                 </defs>
                 <rect width="400" height="220" fill="url(#p6)"/>
@@ -696,12 +702,12 @@
 
           <!-- Eight-Legged Spy Crab Robot -->
           <article class="project-card tilt-card reveal reveal-delay-3" aria-label="Eight-Legged Spy Crab Robot project">
-            <div class="project-img project-img-render" style="background: #0d0f12;">
+            <div class="project-img project-img-render" style="background: var(--bg-2);">
               <svg class="project-pattern" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                   <pattern id="p7" width="24" height="24" patternUnits="userSpaceOnUse">
-                    <line x1="0" y1="0" x2="24" y2="0" stroke="rgba(255,255,255,0.08)" stroke-width="0.4"/>
-                    <line x1="0" y1="0" x2="0" y2="24" stroke="rgba(255,255,255,0.08)" stroke-width="0.4"/>
+                    <line x1="0" y1="0" x2="24" y2="0" stroke="rgba(15,20,26,0.09)" stroke-width="0.4"/>
+                    <line x1="0" y1="0" x2="0" y2="24" stroke="rgba(15,20,26,0.09)" stroke-width="0.4"/>
                   </pattern>
                 </defs>
                 <rect width="400" height="220" fill="url(#p7)"/>
@@ -742,6 +748,71 @@ A laterally-walking robot carried on eight Klann-inspired leg linkages, driven f
             </div>
           </article>
 
+          <!-- Vertical Steam Engine — drawing study from published plans.
+               The plans are NOT Issaka's: they are copyright J.A.M. de Waal
+               (JDW Draughting Services, NZ, 2019) after C.W. Woodson's 1944
+               design in Mechanix Illustrated, and are marked personal use
+               only. The credit line below is not decoration — remove it and
+               this card claims someone else's drawing as his own. -->
+          <article class="project-card tilt-card is-wide reveal reveal-delay-2" aria-label="Single-Cylinder Vertical Steam Engine 3D model">
+            <div class="project-img project-img-render" style="background: var(--bg-2);">
+              <svg class="project-pattern" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <pattern id="p7" width="54" height="54" patternUnits="userSpaceOnUse">
+                    <circle cx="27" cy="27" r="17" fill="none" stroke="rgba(15,20,26,0.11)" stroke-width="0.5"/>
+                    <rect x="20" y="4" width="14" height="22" fill="none" stroke="rgba(15,20,26,0.10)" stroke-width="0.5"/>
+                    <line x1="27" y1="26" x2="27" y2="10" stroke="rgba(15,20,26,0.09)" stroke-width="0.6"/>
+                    <circle cx="27" cy="27" r="2" fill="rgba(15,20,26,0.12)"/>
+                  </pattern>
+                </defs>
+                <rect width="400" height="220" fill="url(#p7)"/>
+              </svg>
+              <!-- Rendered from a model built to the plan's dimensions,
+                   not lifted from the sheets: those are copyright and
+                   marked personal use only, so they cannot go on a public
+                   page. Source model and render script are kept outside
+                   the repo; re-run it to change angle or lighting. -->
+              <div class="render-grid render-grid-trio">
+                <figure class="render-shot">
+                  <img src="assets/steam-iso.jpg" alt="Isometric render of the assembled engine: bronze bed, polished steel columns, grey cylinder block, brass valve chest and a six-spoke flywheel" loading="lazy" decoding="async">
+                  <figcaption>ISO VIEW</figcaption>
+                </figure>
+                <figure class="render-shot">
+                  <img src="assets/steam-front.jpg" alt="Front elevation render showing the flywheel, crank and the columns carrying the cylinder block" loading="lazy" decoding="async">
+                  <figcaption>FRONT ELEV.</figcaption>
+                </figure>
+                <figure class="render-shot">
+                  <img src="assets/steam-detail.jpg" alt="Close render of the cylinder block, cover studs, displacement lubricator and the copper steam connections" loading="lazy" decoding="async">
+                  <figcaption>CYL. BLOCK</figcaption>
+                </figure>
+              </div>
+              <div class="project-img-overlay">
+                <div class="project-img-icon">SolidWorks</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-number">07</div>
+              <h3 class="project-title">Vertical Steam Engine — 3D Model</h3>
+              <p class="project-desc">
+                A single-cylinder vertical steam engine, 24&nbsp;mm bore by 28&nbsp;mm stroke, rebuilt in SolidWorks as a full 3D assembly from a three-sheet A3 plan set — 28 parts modelled from orthographic views alone, then constrained into a working assembly. The sheets specify fits only by abbreviation, so each mating pair had to be resolved from the notes: a close press on the eccentric, a running clearance on the crosshead, holes tapped after assembly. The crank, con-rod and crosshead drive through a full cycle in the finished model.
+              </p>
+              <div class="project-tech">
+                <span>SolidWorks</span>
+                <span>3D Assembly</span>
+                <span>From 2D Plans</span>
+                <span>Part Modelling</span>
+                <span>Mates &amp; Constraints</span>
+                <span>Fits &amp; Tolerances</span>
+              </div>
+              <div class="project-links">
+                <span class="project-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+                  Plans © J.A.M. de Waal, after C.W. Woodson (1944)
+                </span>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
@@ -760,21 +831,37 @@ A laterally-walking robot carried on eight Klann-inspired leg linkages, driven f
           <div class="timeline-item reveal">
             <div class="timeline-dot" aria-hidden="true"></div>
             <div class="timeline-meta">
-              <span class="timeline-date">May 2026 — Present</span>
+              <span class="timeline-date">October 2026 — Present</span>
+              <span class="timeline-company">· Ciena, Ottawa, ON</span>
+            </div>
+            <h3 class="timeline-role">Mechanical Design Co-op, R&amp;D</h3>
+            <ul class="timeline-desc">
+              <li>Creating models and drawings for 25+ parts and assemblies in Creo, for circuit packs and optical plugs, where space and heat are the governing constraints</li>
+              <li>Checking first samples against the drawings through First Piece Evaluation (FPE), and building prototype assemblies</li>
+              <li>Running and maintaining the R&amp;D team's 3D printers — 100+ prototype parts across several machines</li>
+              <li>Processing engineering and document change orders (ECO/DCO) in the engineering database</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date">May — August 2026</span>
               <span class="timeline-company">· Velan Inc., Montréal, QC</span>
             </div>
             <h3 class="timeline-role">Mechanical Design Intern</h3>
             <ul class="timeline-desc">
-              <li>Performing 3D modeling and detailed design of industrial valve components — ball, gate, and butterfly — in Creo Parametric, in accordance with ASME, API, and MSS standards</li>
-              <li>Preparing manufacturing drawings including GD&amp;T, tolerance stack-up analyses, and bills of materials</li>
-              <li>Collaborating with R&amp;D, manufacturing, and quality teams to resolve technical issues and improve product documentation</li>
+              <li>Took 19 ECOs through Teamcenter to production release — three of them as ECO Coordinator — across 7 product lines</li>
+              <li>Ran a 4-ECO campaign: drawings and BOMs updated on 39 assemblies and released together</li>
+              <li>Cleared a component obsolescence across 18 assemblies, and designed the replacement sub-assembly from scratch in Creo</li>
+              <li>Issued GD&amp;T drawings (ASME Y14.5) and BOMs to ASME B16, API and MSS standards, reviewed before release</li>
             </ul>
           </div>
 
           <div class="timeline-item reveal reveal-delay-1">
             <div class="timeline-dot" aria-hidden="true"></div>
             <div class="timeline-meta">
-              <span class="timeline-date">May 2026 — Present</span>
+              <span class="timeline-date">May — September 2026</span>
               <span class="timeline-company">· University of Ottawa · Remote</span>
             </div>
             <h3 class="timeline-role">Undergraduate Research Assistant</h3>
@@ -818,7 +905,7 @@ A laterally-walking robot carried on eight Klann-inspired leg linkages, driven f
             <p class="education-option">Engineering Management &amp; Entrepreneurship Option</p>
           </div>
           <div class="education-gpa">
-            <div class="education-gpa-num">8.9</div>
+            <div class="education-gpa-num">8.8</div>
             <div class="education-gpa-label">GPA / 10</div>
           </div>
         </div>

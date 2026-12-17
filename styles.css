@@ -1,43 +1,68 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=IBM+Plex+Mono:wght@300;400;500&family=Barlow:wght@300;400;500;600&display=swap');
 
 /* ═══════════════════════════════════════════
-   CSS VARIABLES — AZURE / SILVER ON GRAPHITE
+   CSS VARIABLES — INK ON SNOW AND BEIGE
 
-   One accent on a neutral base:
-   · Azure  — the working accent. Blue reads as precision and
-              trust in engineering contexts, and carries the
-              navigation, links, and interactive state.
-   · Silver — a bright neutral reserved for achievement and
-              availability (the award badge, the "available" dot,
-              the GPA). Rare by design, so it still signals.
-   Every accent below clears WCAG AA on --bg-0; the pairs used
-   for body-size text clear AAA (7:1+).
+   A single accent on a two-temperature neutral base:
+   · Snow  — the page itself, and every card on it. Pure white,
+             so the cards read as paper laid on the bands below.
+   · Beige — the warm band. Alternating sections, chips and the
+             letterboxing behind photographs. It is what keeps a
+             white site from reading as a blank browser window.
+   · Terracotta — the working accent, on navigation, links and
+             every interactive state. It is the beige taken far
+             enough down and round to become a colour of its own:
+             same family, so nothing clashes, but dark and
+             saturated enough to carry small text and to read as
+             deliberate rather than as a darker patch of sand.
+   · Ink   — a deep slate reserved for achievement and
+             availability (the award badge, the "available" dot,
+             the GPA). Rare by design, so it still signals. Its
+             coolness is the only thing on the page that is not
+             warm, which is exactly why those few marks stand out.
+
+   Every text colour below clears WCAG AA on BOTH --bg-0 and the
+   beige band; the ones used at body size clear AAA on white.
+   Beige is the darker of the two, so it sets the floor — that is
+   why --text-muted is darker than it would need to be on white.
 ═══════════════════════════════════════════ */
 :root {
-  --accent: #4D9FFF;              /* 7.3:1 on --bg-0 — AAA */
-  --accent-dim: rgba(77, 159, 255, 0.10);
-  --accent-glow: rgba(77, 159, 255, 0.35);
-  --accent-bright: #8CC2FF;       /* hover / emphasis */
-  --accent-deep: #1B5FBF;         /* gradient shadow end */
+  --accent: #A4552F;              /* 5.2:1 on --bg-0, 4.6:1 on beige */
+  --accent-dim: rgba(164, 85, 47, 0.07);
+  --accent-glow: rgba(164, 85, 47, 0.20);
+  --accent-bright: #8A4526;       /* hover / emphasis — 6.9:1 */
+  --accent-deep: #6E3418;         /* gradient shadow end */
+  --accent-wash: rgba(164, 85, 47, 0.045);
 
-  --silver: #C8D0DA;              /* 12.7:1 on --bg-0 — AAA */
-  --silver-dim: rgba(200, 208, 218, 0.10);
+  --ink: #2F3A47;                 /* 10.2:1 on --bg-0 — AAA */
+  --ink-dim: rgba(70, 60, 44, 0.10);
+  --danger: #B42318;
 
-  --bg-0: #08090C;
-  --bg-1: #0C0E12;
-  --bg-2: #12151A;
-  --bg-3: #1A1E25;
-  --bg-card: #0A0C10;
+  --bg-0: #FFFFFF;
+  --bg-1: #F7F2E9;                /* beige band */
+  --bg-2: #F1EADC;                /* chips, photo letterboxing */
+  --bg-3: #E4D9C5;                /* bar tracks, deepest sand */
+  --bg-card: #FFFFFF;
+  --bg-veil: rgba(253, 251, 247, 0.80);
 
-  --text-primary: #EEF2F7;
-  --text-secondary: #8A94A3;      /* 6.5:1 on --bg-0 — AA */
-  --text-muted: #727D8C;          /* 4.8:1 on --bg-0 — AA (was 2.6:1) */
-  --text-accent: #4D9FFF;
+  --text-primary: #0F141A;        /* 18.6:1 on --bg-0 — AAA */
+  --text-secondary: #4D5866;      /* 7.7:1 on --bg-0, 6.2:1 on beige */
+  --text-muted: #626B78;          /* 5.3:1 on --bg-0, 4.7:1 on beige */
+  --text-accent: #A4552F;
+  --text-on-accent: #FFFFFF;
 
-  --border: rgba(140, 194, 255, 0.08);
-  --border-hover: rgba(140, 194, 255, 0.20);
-  --border-accent: rgba(77, 159, 255, 0.45);
-  --grid-line: rgba(140, 194, 255, 0.028);
+  /* Warm-tinted rather than neutral: a grey line over beige reads
+     as dirt, a brown-tinted one reads as a drawn edge. */
+  --border: rgba(74, 59, 36, 0.13);
+  --border-hover: rgba(74, 59, 36, 0.28);
+  --border-accent: rgba(164, 85, 47, 0.40);
+  --grid-line: rgba(74, 59, 36, 0.042);
+
+  /* Soft, warm-tinted elevation — on white, shadow carries the
+     depth that borders used to carry on graphite. */
+  --shadow-sm: 0 1px 2px rgba(60, 48, 30, 0.05), 0 2px 8px rgba(60, 48, 30, 0.05);
+  --shadow-md: 0 2px 6px rgba(60, 48, 30, 0.06), 0 12px 28px rgba(60, 48, 30, 0.08);
+  --shadow-lg: 0 4px 10px rgba(60, 48, 30, 0.06), 0 24px 56px rgba(60, 48, 30, 0.12);
 
   --font-display: 'Barlow Condensed', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
@@ -50,21 +75,30 @@
   --space-xl: 8rem;
   --space-2xl: 12rem;
 
-  --radius: 2px;
-  --radius-lg: 4px;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
 
   --nav-h: 64px;
-  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  /* One easing family everywhere: a long, decelerating ease-out so
+     every hover, reveal and colour change settles instead of stopping. */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  /* The long one. Almost all of the distance is covered in the first
+     third, then it coasts — it is what makes a reveal read as weight
+     arriving rather than a box sliding into place. */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+  --transition-slow: 0.65s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 /* ═══════════════════════════════════════════
    SCROLLBAR
 ═══════════════════════════════════════════ */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg-0); }
-::-webkit-scrollbar-thumb { background: var(--accent-deep); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: var(--bg-1); }
+::-webkit-scrollbar-thumb { background: rgba(74, 59, 36, 0.20); border-radius: var(--radius-pill); border: 2px solid var(--bg-1); }
+::-webkit-scrollbar-thumb:hover { background: rgba(164, 85, 47, 0.45); }
 
 /* ═══════════════════════════════════════════
    RESET & BASE
@@ -75,7 +109,19 @@
   padding: 0;
 }
 
-html { scroll-behavior: smooth; font-size: 16px; }
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  /* Anchored sections land below the fixed nav instead of under it. */
+  scroll-padding-top: calc(var(--nav-h) + 1.5rem);
+}
+
+/* The eased scroll in script.js owns the wheel; the browser's own
+   smooth behaviour would fight it, so it is switched off once the
+   engine is live, and kept above as the no-JS fallback. */
+html.has-eased-scroll {
+  scroll-behavior: auto;
+}
 
 body {
   font-family: var(--font-body);
@@ -99,6 +145,17 @@ body::before {
 }
 
 a { color: inherit; text-decoration: none; }
+
+/* Selection reads as a soft accent wash rather than a hard block. */
+::selection { background: rgba(164, 85, 47, 0.16); color: var(--text-primary); }
+
+/* Keyboard focus stays visible on every light surface. Pointer clicks
+   never trigger it, so the mouse-driven design is untouched. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
 img { max-width: 100%; }
 ul { list-style: none; }
 
@@ -108,7 +165,7 @@ ul { list-style: none; }
 .loader {
   position: fixed;
   inset: 0;
-  background: #000;
+  background: var(--bg-0);
   z-index: 99999;
   display: flex;
   align-items: center;
@@ -138,7 +195,7 @@ ul { list-style: none; }
   letter-spacing: -0.02em;
   opacity: 0;
   transform: translateY(20px);
-  animation: loaderUp 0.5s 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: loaderUp 0.5s 0.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 
 .loader-logo span { color: var(--accent); }
@@ -150,16 +207,16 @@ ul { list-style: none; }
   text-transform: uppercase;
   color: var(--text-muted);
   opacity: 0;
-  animation: loaderUp 0.5s 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: loaderUp 0.5s 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 
 .loader-bar-wrap {
   width: 180px;
   height: 1px;
-  background: #222;
+  background: var(--bg-3);
   margin-top: 0.5rem;
   opacity: 0;
-  animation: loaderUp 0.5s 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: loaderUp 0.5s 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 
 .loader-bar-fill {
@@ -176,7 +233,7 @@ ul { list-style: none; }
   color: var(--text-muted);
   letter-spacing: 0.2em;
   opacity: 0;
-  animation: loaderUp 0.5s 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: loaderUp 0.5s 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 
 @keyframes loaderUp {
@@ -191,7 +248,7 @@ ul { list-style: none; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.75;
 }
 
 /* ═══════════════════════════════════════════
@@ -205,7 +262,10 @@ ul { list-style: none; }
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
+  left: 0;
+  top: 0;
   transform: translate(-50%, -50%);
+  will-change: transform;
   transition: width 0.2s, height 0.2s, opacity 0.2s;
 }
 
@@ -217,9 +277,12 @@ ul { list-style: none; }
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
+  left: 0;
+  top: 0;
   transform: translate(-50%, -50%);
-  transition: width 0.35s cubic-bezier(0.4,0,0.2,1),
-              height 0.35s cubic-bezier(0.4,0,0.2,1),
+  will-change: transform;
+  transition: width 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+              height 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
               border-color 0.25s;
 }
 
@@ -236,17 +299,28 @@ ul { list-style: none; }
   height: 2px;
   background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-bright));
   z-index: 1001;
-  width: 0%;
-  transition: width 0.1s linear;
+  /* Driven per frame from the eased scroll position, so it is a
+     composited transform rather than a width change that relayouts
+     the bar sixty times a second. */
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+
   box-shadow: 0 0 12px var(--accent-glow);
 }
 
 /* ═══════════════════════════════════════════
    NAVIGATION
 ═══════════════════════════════════════════ */
-nav {
+/* Scoped to the header by id — the footer is a <nav> too, and a bare
+   type selector pinned it to the top of the page. */
+/* The bar is a floating pill, detached from the top edge, rather
+   than a band welded across it. The page is visible running under
+   and around it, which is what makes the layout read as layers. */
+#navbar {
   position: fixed;
-  top: 0;
+  top: 14px;
   left: 0;
   right: 0;
   height: var(--nav-h);
@@ -254,16 +328,38 @@ nav {
   display: flex;
   align-items: center;
   padding: 0 var(--space-md);
-  transition: background var(--transition), border-color var(--transition),
-              backdrop-filter var(--transition);
-  border-bottom: 1px solid transparent;
+  /* The gutter either side of the pill must not swallow clicks
+     meant for the page underneath. */
+  pointer-events: none;
 }
 
-nav.scrolled {
-  background: rgba(8, 8, 8, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom-color: var(--border);
+.nav-inner {
+  pointer-events: auto;
+  height: 54px;
+  padding: 0 10px 0 22px;
+  background: rgba(253, 251, 247, 0.86);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition), border-color var(--transition),
+              box-shadow var(--transition);
+}
+
+#navbar.scrolled .nav-inner {
+  background: rgba(253, 251, 247, 0.94);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+/* Frosting only where the mobile menu can never open. A
+   backdrop-filter makes its element the containing block for fixed
+   descendants, which would trap the full-screen menu inside the
+   pill instead of letting it cover the viewport. */
+@media (min-width: 769px) {
+  .nav-inner {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
 }
 
 .nav-inner {
@@ -271,7 +367,7 @@ nav.scrolled {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 1280px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -279,6 +375,8 @@ nav.scrolled {
   font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 700;
+  position: relative;
+  z-index: 101;
   letter-spacing: 0.05em;
   color: var(--text-primary);
   transition: color var(--transition);
@@ -320,6 +418,7 @@ nav.scrolled {
 .nav-links a.active::after { width: 100%; }
 
 .nav-cta {
+  border-radius: var(--radius);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
@@ -347,6 +446,10 @@ nav.scrolled {
   background: none;
   border: none;
   padding: 4px;
+  /* The open mobile menu is a sibling at z-index 99 inside the same
+     stacking context — without this the overlay buried the close button. */
+  position: relative;
+  z-index: 101;
 }
 
 .nav-toggle span {
@@ -406,7 +509,7 @@ section { position: relative; z-index: 1; }
   font-family: var(--font-display);
   font-size: clamp(8rem, 18vw, 16rem);
   font-weight: 900;
-  color: rgba(255,255,255,0.016);
+  color: rgba(74, 59, 36, 0.055);
   line-height: 1;
   letter-spacing: -0.04em;
   pointer-events: none;
@@ -419,12 +522,40 @@ section { position: relative; z-index: 1; }
 ═══════════════════════════════════════════ */
 .reveal {
   opacity: 0;
-  transform: translateY(36px);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(28px) scale(0.985);
+  transition: opacity var(--transition-slow),
+              transform var(--transition-slow);
+  will-change: opacity, transform;
 }
 
-.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ─── CARDS ARRIVE IN DEPTH ───
+   Cards (not text) tip up from slightly below the viewer and settle
+   flat. The perspective lives on the grid, not the card, so a row
+   shares one vanishing point and the outer cards tilt away from the
+   centre — give each card its own and they all face front, which
+   looks like a mistake nobody can name.
+
+   These need the explicit .visible rules: they match .reveal.visible
+   on specificity and come later, so without them they would win. */
+.skills-grid,
+.projects-grid,
+.education-card,
+.timeline { perspective: 1400px; }
+
+.skill-category.reveal,
+.project-card.reveal,
+.education-card.reveal,
+.timeline-item.reveal {
+  transform: translateY(34px) rotateX(7deg) scale(0.975);
+  transform-origin: 50% 100%;
+}
+
+.skill-category.reveal.visible,
+.project-card.reveal.visible,
+.education-card.reveal.visible,
+.timeline-item.reveal.visible { transform: none; }
 
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
@@ -436,6 +567,169 @@ section { position: relative; z-index: 1; }
   .reveal { opacity: 1; transform: none; transition: none; }
   * { animation: none !important; transition-duration: 0.01ms !important; }
 }
+
+/* ═══════════════════════════════════════════
+   HERO CARD — REAL DEPTH
+
+   The card is not a picture that rotates: its layers sit at
+   different distances from the viewer inside one perspective, so
+   tilting it slides them past each other. That difference in rate
+   is the depth cue — a flat image rotated in 3D never has it,
+   which is why most "3D" cards still read as paper.
+
+   --z is per layer and is repeated inside the ring keyframes,
+   because an animation's transform replaces the element's own.
+═══════════════════════════════════════════ */
+.hero-avatar { perspective: 900px; }
+
+.avatar-3d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.avatar-3d > * { transform-style: preserve-3d; }
+
+.avatar-schematic { transform: translateZ(0); }
+
+.avatar-mono {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--mono-size, 6rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(15, 20, 26, 0.86);
+  transform: translateZ(34px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-avatar-overlay { transform: translateZ(44px); }
+.hero-avatar-tag { transform: translateZ(56px); }
+
+/* ═══════════════════════════════════════════
+   MASKED WORD REVEAL
+
+   Display headings are split into words by script.js, each word
+   wrapped in its own overflow box, and the words rise out from
+   behind it in reading order. Masking per WORD rather than per line
+   avoids rebuilding the DOM into line wrappers on every resize —
+   the words share a baseline, so it reads as a line mask anyway.
+
+   The mask is padded and pulled back by the same amount so that
+   descenders (g, y, p) are not sliced off by the overflow.
+═══════════════════════════════════════════ */
+.wmask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.winner {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 1.05s var(--ease-expo);
+  will-change: transform;
+}
+
+.words-in .winner { transform: translateY(0); }
+
+/* ═══════════════════════════════════════════
+   NAV LINK WIPE
+
+   The label sits in a one-line box with a copy of itself directly
+   beneath; hovering slides the pair up so the copy takes its place.
+═══════════════════════════════════════════ */
+.nav-links a .wipe {
+  display: block;
+  overflow: hidden;
+  height: 1.3em;
+}
+
+.nav-links a .wipe-i {
+  display: block;
+  line-height: 1.3em;
+  transition: transform 0.55s var(--ease-expo);
+}
+
+.nav-links a .wipe-i::after {
+  content: attr(data-t);
+  display: block;
+  line-height: 1.3em;
+}
+
+/* -50%, not -100%: the inner element is two lines tall (the label
+   plus its ::after copy), so half its height is exactly one line. */
+.nav-links a:hover .wipe-i { transform: translateY(-50%); }
+
+/* ═══════════════════════════════════════════
+   PAGE ENTRANCE
+
+   The hero rises as the loader lifts, one line after another, so
+   arriving on the site is a single continuous movement rather than
+   a loading screen followed by a page.
+
+   Gated on `html.js`: with scripting off, `is-ready` never lands,
+   so the hero must start visible.
+═══════════════════════════════════════════ */
+.js .hero-eyebrow,
+.js .hero-name,
+.js .hero-title,
+.js .hero-bio,
+.js .hero-actions,
+.js .hero-stats,
+.js .hero-visual {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+.js.is-ready .hero-eyebrow,
+.js.is-ready .hero-name,
+.js.is-ready .hero-title,
+.js.is-ready .hero-bio,
+.js.is-ready .hero-actions,
+.js.is-ready .hero-stats,
+.js.is-ready .hero-visual {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.9s var(--ease-soft), transform 0.9s var(--ease-soft);
+}
+
+.js.is-ready .hero-eyebrow { transition-delay: 0.05s; }
+.js.is-ready .hero-name    { transition-delay: 0.13s; }
+.js.is-ready .hero-title   { transition-delay: 0.23s; }
+.js.is-ready .hero-bio     { transition-delay: 0.31s; }
+.js.is-ready .hero-actions { transition-delay: 0.39s; }
+.js.is-ready .hero-stats   { transition-delay: 0.47s; }
+.js.is-ready .hero-visual  { transition-delay: 0.21s; }
+
+/* The parallax layers are written to on every frame — tell the
+   compositor up front so it keeps them on their own layer. The
+   schematic drifts rather than its wrapper, because the wrapper's
+   transform belongs to the entrance above. */
+.section-bg-num,
+.hero-avatar {
+  will-change: transform;
+}
+
+/* The hero recedes as the page scrolls off it — the copy drifts up
+   and fades a beat ahead of the scroll, so the first section arrives
+   over something that has already stepped back. */
+.hero-content {
+  will-change: transform, opacity;
+}
+
+/* Nothing that has not arrived yet should be hoverable — a tilt
+   written mid-reveal would cut the reveal short. */
+.reveal:not(.visible) { pointer-events: none; }
 
 /* ═══════════════════════════════════════════
    HERO
@@ -455,7 +749,7 @@ section { position: relative; z-index: 1; }
   right: -8%;
   width: 700px;
   height: 700px;
-  background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(164, 85, 47, 0.06) 0%, transparent 65%);
   pointer-events: none;
   animation: driftAccent 8s ease-in-out infinite alternate;
 }
@@ -466,7 +760,10 @@ section { position: relative; z-index: 1; }
   left: -5%;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(255,255,255,0.02) 0%, transparent 65%);
+  /* The second wash is sand, not azure: it carries the beige onto
+     the hero, which sits on pure white and would otherwise be the
+     one screen with no warmth in it. */
+  background: radial-gradient(circle, rgba(192, 155, 92, 0.16) 0%, transparent 65%);
   pointer-events: none;
   animation: driftAccent 11s ease-in-out infinite alternate-reverse;
 }
@@ -499,10 +796,10 @@ section { position: relative; z-index: 1; }
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--text-primary);
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.18);
+  background: var(--bg-2);
+  border: 1px solid var(--border-hover);
   padding: 5px 14px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
 }
 
 .hero-status {
@@ -517,9 +814,9 @@ section { position: relative; z-index: 1; }
 .hero-status-dot {
   width: 6px;
   height: 6px;
-  background: var(--silver);
+  background: var(--ink);
   border-radius: 50%;
-  box-shadow: 0 0 8px var(--silver-dim);
+  box-shadow: 0 0 8px var(--ink-dim);
   animation: pulseDot 2.5s infinite;
 }
 
@@ -635,11 +932,11 @@ section { position: relative; z-index: 1; }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   background: linear-gradient(135deg, var(--accent), var(--accent-deep));
-  color: #FFFFFF;
+  color: var(--text-on-accent);
   padding: 14px 28px;
   border-radius: var(--radius);
   border: none;
-  transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+  transition: background var(--transition), box-shadow var(--transition);
   cursor: none;
   position: relative;
   overflow: hidden;
@@ -651,7 +948,7 @@ section { position: relative; z-index: 1; }
   inset: 0;
   background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.22) 50%, transparent 60%);
   transform: translateX(-100%);
-  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .btn-primary:hover::after { transform: translateX(100%); }
@@ -676,14 +973,14 @@ section { position: relative; z-index: 1; }
   border-radius: var(--radius);
   border: 1px solid var(--border-hover);
   transition: border-color var(--transition), color var(--transition),
-              box-shadow var(--transition), transform var(--transition);
+              box-shadow var(--transition);
   cursor: none;
 }
 
 .btn-secondary:hover {
   border-color: var(--accent);
   color: var(--accent);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3), 0 0 0 1px var(--accent-dim);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent-dim);
 }
 
 /* Stats */
@@ -701,7 +998,7 @@ section { position: relative; z-index: 1; }
   font-family: var(--font-display);
   font-size: 2.5rem;
   font-weight: 900;
-  color: var(--silver);
+  color: var(--ink);
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -725,11 +1022,13 @@ section { position: relative; z-index: 1; }
 }
 
 .hero-avatar {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   position: relative;
   width: 280px;
   height: 380px;
   background: var(--bg-card);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid var(--border);
   overflow: hidden;
 }
 
@@ -757,8 +1056,10 @@ section { position: relative; z-index: 1; }
 .avatar-ring-spin {
   position: absolute;
   inset: 30px;
-  border: 1px dashed rgba(255,255,255,0.1);
+  border: 1px dashed rgba(74, 59, 36, 0.14);
   border-radius: 50%;
+  --z: 30px;
+  transform: translateZ(var(--z)) rotate(0deg);
   animation: spinRing 25s linear infinite;
   pointer-events: none;
 }
@@ -766,18 +1067,22 @@ section { position: relative; z-index: 1; }
 .avatar-ring-spin-rev {
   position: absolute;
   inset: 55px;
-  border: 1px dashed rgba(255,255,255,0.06);
+  border: 1px dashed rgba(74, 59, 36, 0.10);
   border-radius: 50%;
+  --z: 16px;
+  transform: translateZ(var(--z)) rotate(0deg);
   animation: spinRing 18s linear infinite reverse;
   pointer-events: none;
 }
 
-@keyframes spinRing { to { transform: rotate(360deg); } }
+/* The animation replaces the element's own transform, so the depth
+   has to be restated here or the rings snap back to the base plane. */
+@keyframes spinRing { to { transform: translateZ(var(--z)) rotate(360deg); } }
 
 .hero-avatar-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, transparent 55%, rgba(255,255,255,0.03) 100%);
+  background: linear-gradient(135deg, transparent 55%, rgba(164, 85, 47, 0.05) 100%);
   pointer-events: none;
 }
 
@@ -786,9 +1091,9 @@ section { position: relative; z-index: 1; }
   bottom: 14px;
   left: 14px;
   right: 14px;
-  background: rgba(8,8,8,0.94);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-left: 2px solid rgba(255,255,255,0.5);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
   padding: 10px 14px;
   backdrop-filter: blur(8px);
 }
@@ -814,7 +1119,7 @@ section { position: relative; z-index: 1; }
 .tag-dot {
   width: 5px;
   height: 5px;
-  background: var(--silver);
+  background: var(--ink);
   border-radius: 50%;
   animation: pulseDot 2.5s infinite;
   flex-shrink: 0;
@@ -842,8 +1147,8 @@ section { position: relative; z-index: 1; }
   pointer-events: none;
 }
 
-.marquee-fade-l { left: 0; background: linear-gradient(to right, var(--bg-0), transparent); }
-.marquee-fade-r { right: 0; background: linear-gradient(to left, var(--bg-0), transparent); }
+.marquee-fade-l { left: 0; background: linear-gradient(to right, var(--bg-1), transparent); }
+.marquee-fade-r { right: 0; background: linear-gradient(to left, var(--bg-1), transparent); }
 
 .marquee-track { overflow: hidden; }
 
@@ -852,8 +1157,10 @@ section { position: relative; z-index: 1; }
   gap: 2rem;
   align-items: center;
   width: max-content;
-  animation: marqueeScroll 35s linear infinite;
   white-space: nowrap;
+  will-change: transform;
+  /* No-JS fallback; script.js turns this off and drives it instead. */
+  animation: marqueeScroll 35s linear infinite;
 }
 
 .marquee-content span {
@@ -868,7 +1175,7 @@ section { position: relative; z-index: 1; }
 .marquee-content span:hover { color: var(--accent); }
 
 .marquee-content .mdot {
-  color: rgba(255,255,255,0.25);
+  color: rgba(74, 59, 36, 0.34);
   opacity: 1;
   font-size: 0.5rem;
   letter-spacing: 0;
@@ -880,6 +1187,11 @@ section { position: relative; z-index: 1; }
 }
 
 .marquee-wrap:hover .marquee-content { animation-play-state: paused; }
+
+/* Position and speed are written per frame by script.js: the strip
+   carries the page's scroll velocity and runs in whichever direction
+   the visitor is scrolling. No keyframes left to fight it. */
+.js .marquee-content { animation: none; }
 
 /* ═══════════════════════════════════════════
    ABOUT
@@ -915,19 +1227,20 @@ section { position: relative; z-index: 1; }
 }
 
 .about-detail-item {
+  border-radius: var(--radius);
   display: flex;
   gap: var(--space-sm);
   align-items: flex-start;
   padding: 0.85rem 1rem;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-left: 2px solid rgba(255,255,255,0.35);
+  border-left: 2px solid rgba(164, 85, 47, 0.30);
   transition: border-color var(--transition), background var(--transition), transform var(--transition);
 }
 
 .about-detail-item:hover {
   background: var(--bg-2);
-  border-color: rgba(255,255,255,0.2);
+  border-color: var(--border-hover);
   transform: translateX(4px);
 }
 
@@ -971,7 +1284,7 @@ section { position: relative; z-index: 1; }
   height: 100%;
   background: linear-gradient(90deg, var(--accent-deep), var(--accent));
   width: 0;
-  transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /* ═══════════════════════════════════════════
@@ -991,6 +1304,8 @@ section { position: relative; z-index: 1; }
 }
 
 .skill-category {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   background: var(--bg-card);
   border: 1px solid var(--border);
   padding: var(--space-md);
@@ -1016,7 +1331,7 @@ section { position: relative; z-index: 1; }
 .skill-category:hover {
   border-color: var(--border-hover);
   transform: translateY(-5px);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  box-shadow: var(--shadow-md);
 }
 
 .skill-cat-icon {
@@ -1027,7 +1342,7 @@ section { position: relative; z-index: 1; }
 .skill-cat-label {
   font-family: var(--font-mono);
   font-size: 0.65rem;
-  color: rgba(255,255,255,0.5);
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.2em;
   margin-bottom: var(--space-sm);
@@ -1044,7 +1359,7 @@ section { position: relative; z-index: 1; }
   background: var(--bg-2);
   border: 1px solid var(--border);
   padding: 5px 10px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   transition: color var(--transition), border-color var(--transition),
               background var(--transition), transform var(--transition);
   cursor: default;
@@ -1071,6 +1386,8 @@ section { position: relative; z-index: 1; }
 }
 
 .project-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   background: var(--bg-card);
   border: 1px solid var(--border);
   overflow: hidden;
@@ -1085,7 +1402,7 @@ section { position: relative; z-index: 1; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, transparent 60%, rgba(255,255,255,0.02) 100%);
+  background: linear-gradient(135deg, transparent 60%, rgba(164, 85, 47, 0.05) 100%);
   opacity: 0;
   transition: opacity var(--transition);
   pointer-events: none;
@@ -1094,14 +1411,14 @@ section { position: relative; z-index: 1; }
 
 .project-card:hover {
   border-color: var(--border-accent);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px var(--accent-dim);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--accent-dim);
 }
 
 .project-card:hover::after { opacity: 1; }
 
 .project-img {
   width: 100%;
-  height: 220px;
+  height: 300px;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -1112,7 +1429,7 @@ section { position: relative; z-index: 1; }
 .project-img-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(8,8,8,0.7);
+  background: rgba(255, 255, 255, 0.72);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1131,6 +1448,8 @@ section { position: relative; z-index: 1; }
 }
 
 .project-img-icon {
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.72);
   font-family: var(--font-display);
   font-size: 1.8rem;
   font-weight: 900;
@@ -1175,8 +1494,11 @@ section { position: relative; z-index: 1; }
 
 .render-grid-fill .render-shot img { object-fit: cover; }
 
-/* Photo variant: shop photographs fill their cells instead of letterboxing.
-   The portrait frames are close to the source aspect, so cover crops little. */
+/* Photo variant: four portrait shop photographs side by side. In a
+   half-width card each one came out 149px wide — a thumbnail of a
+   thumbnail. The card spans the full grid instead (see .project-card
+   .is-wide), which roughly doubles every frame without dropping a
+   single photo. */
 .render-grid-photo { grid-template-columns: repeat(4, 1fr); }
 
 .render-grid-photo .render-shot img { object-fit: cover; }
@@ -1186,6 +1508,24 @@ section { position: relative; z-index: 1; }
   .render-grid-photo { grid-template-columns: repeat(2, 1fr); }
   .render-grid-photo .render-shot:nth-child(n + 3) { display: none; }
 }
+
+/* A card that earns the whole row: used where the picture is the
+   point and a half-width frame would waste it. */
+.project-card.is-wide { grid-column: 1 / -1; }
+
+/* Three renders across a full-width card. */
+.render-grid-trio { grid-template-columns: repeat(3, 1fr); }
+
+/* Three frames in a phone's width are 110px each — show two. */
+@media (max-width: 640px) {
+  .render-grid-trio { grid-template-columns: repeat(2, 1fr); }
+  .render-grid-trio .render-shot:nth-child(3) { display: none; }
+}
+
+/* Technical drawings are shown whole. These are the only frames
+   that letterbox, and that is the right trade for them. */
+.render-grid-blueprint .render-shot img,
+.render-grid-single .render-shot img { object-fit: contain; }
 
 /* Single-render variant: the figure hugs the letterboxed image so the
    caption sits in the image's corner instead of floating in the gutter. */
@@ -1207,21 +1547,58 @@ section { position: relative; z-index: 1; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0d0f12;
+  background: var(--bg-2);
   margin: 0;
 }
+
+/* ─── PHOTO REVEAL ───
+   The frame uncovers from the bottom edge while the photograph
+   inside settles back from a slight overscale, so the image looks
+   like it is coming to rest rather than being switched on. Both
+   halves wait for the decode (`is-loaded`, set on the figure by
+   script.js) AND for the card to be in view, so nothing uncovers
+   onto an empty box.
+
+   Gated on `html.js`: with scripting off, `is-loaded` never lands
+   and a clipped frame would hide the photograph for good. */
+.js .render-shot {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.15s var(--ease-expo);
+}
+
+.js .project-card.visible .render-shot.is-loaded {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Frames in a grid uncover one after another, left to right. */
+.js .render-grid .render-shot:nth-child(2) { transition-delay: 0.09s; }
+.js .render-grid .render-shot:nth-child(3) { transition-delay: 0.18s; }
+.js .render-grid .render-shot:nth-child(4) { transition-delay: 0.27s; }
 
 .render-shot img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  /* Cover is the default: a render of a part sits in a field of
+     white, so cropping that field away makes the part bigger and
+     loses nothing. Drawings are the exception below — crop a
+     drawing and you cut off the thing it is drawing. */
+  object-fit: cover;
   object-position: center;
   /* No colour treatment — images show exactly as supplied. */
-  transition: transform var(--transition);
+  opacity: 0;
+  /* Driven through a variable so the hover zoom can override the
+     resting scale without fighting this rule's specificity. */
+  transform: scale(var(--shot-scale, 1.12));
+  transition: transform 1.3s var(--ease-expo), opacity 0.6s var(--ease);
 }
 
-.project-card:hover .render-shot img {
-  transform: scale(1.05);
+.render-shot.is-loaded img { opacity: 1; }
+
+.project-card.visible .render-shot.is-loaded img { --shot-scale: 1; }
+
+.project-card.visible:hover .render-shot.is-loaded img {
+  --shot-scale: 1.05;
+  transition: transform var(--transition);
 }
 
 .render-shot figcaption {
@@ -1232,7 +1609,7 @@ section { position: relative; z-index: 1; }
   font-size: 0.52rem;
   letter-spacing: 0.14em;
   color: var(--text-secondary);
-  background: rgba(8, 8, 8, 0.72);
+  background: rgba(255, 255, 255, 0.82);
   border: 1px solid var(--border);
   padding: 2px 6px;
   pointer-events: none;
@@ -1271,14 +1648,15 @@ section { position: relative; z-index: 1; }
 }
 
 .project-badge {
+  border-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
   font-size: 0.6rem;
-  color: var(--silver);
-  background: var(--silver-dim);
-  border: 1px solid rgba(200, 208, 218, 0.32);
+  color: var(--ink);
+  background: var(--ink-dim);
+  border: 1px solid var(--border-hover);
   padding: 4px 10px;
   margin-bottom: 12px;
   letter-spacing: 0.1em;
@@ -1303,7 +1681,7 @@ section { position: relative; z-index: 1; }
   color: var(--text-muted);
   border: 1px solid var(--border);
   padding: 3px 8px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   transition: color var(--transition), border-color var(--transition);
 }
 
@@ -1341,7 +1719,7 @@ section { position: relative; z-index: 1; }
 
 .project-card.featured .project-img {
   height: 100%;
-  min-height: 300px;
+  min-height: 380px;
 }
 
 /* ═══════════════════════════════════════════
@@ -1365,7 +1743,7 @@ section { position: relative; z-index: 1; }
   top: 8px;
   bottom: 0;
   width: 1px;
-  background: linear-gradient(to bottom, var(--accent) 0%, rgba(77, 159, 255, 0.05) 100%);
+  background: linear-gradient(to bottom, var(--accent) 0%, rgba(164, 85, 47, 0.06) 100%);
 }
 
 .timeline-item {
@@ -1385,15 +1763,15 @@ section { position: relative; z-index: 1; }
   transition: background var(--transition), border-color var(--transition);
 }
 
-/* Current role — a filled silver dot marks "this is where he is now". */
+/* Current role — a filled ink dot marks "this is where he is now". */
 .timeline-item:first-child .timeline-dot {
   width: 13px;
   height: 13px;
   left: -44px;
   top: 6px;
-  background: var(--silver);
-  border-color: var(--silver);
-  box-shadow: 0 0 16px var(--silver-dim);
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 0 16px var(--ink-dim);
 }
 
 .timeline-item:hover .timeline-dot {
@@ -1461,6 +1839,8 @@ section { position: relative; z-index: 1; }
 #education { padding: var(--space-2xl) 0; }
 
 .education-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   background: var(--bg-card);
   border: 1px solid var(--border);
   padding: var(--space-lg);
@@ -1484,7 +1864,7 @@ section { position: relative; z-index: 1; }
 
 .education-card:hover {
   border-color: var(--border-hover);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  box-shadow: var(--shadow-md);
 }
 
 .education-school {
@@ -1517,7 +1897,7 @@ section { position: relative; z-index: 1; }
   font-family: var(--font-display);
   font-size: 4rem;
   font-weight: 900;
-  color: var(--silver);
+  color: var(--ink);
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -1557,7 +1937,10 @@ section { position: relative; z-index: 1; }
   letter-spacing: -0.02em;
 }
 
-.contact-headline span { color: var(--accent); }
+/* Only the author's own span is the accent one. Splitting the
+   heading into words fills it with spans of our own, and a bare
+   descendant selector would paint the whole headline blue. */
+.contact-headline span:not(.wmask):not(.winner) { color: var(--accent); }
 
 .contact-email-link {
   display: inline-flex;
@@ -1595,7 +1978,7 @@ section { position: relative; z-index: 1; }
   color: var(--text-secondary);
   border: 1px solid var(--border);
   padding: 9px 16px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   transition: color var(--transition), border-color var(--transition),
               box-shadow var(--transition), transform var(--transition);
 }
@@ -1652,7 +2035,7 @@ section { position: relative; z-index: 1; }
 
 .form-status:empty { display: none; }
 .form-status.is-ok { color: var(--accent); }
-.form-status.is-err { color: var(--silver); }
+.form-status.is-err { color: var(--danger); }
 
 /* ═══════════════════════════════════════════
    FOOTER
@@ -1698,8 +2081,30 @@ footer {
 @media (max-width: 1200px) {
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-visual { width: 220px; }
-  .hero-avatar { width: 220px; height: 300px; }
+  .hero-avatar { width: 220px; height: 300px; --mono-size: 4.7rem; }
 }
+
+/* ═══════════════════════════════════════════
+   NO MOUSE YET
+
+   `cursor: none` is only safe once JS is actually drawing a cursor in
+   its place, and JS waits for a real mouse event before it does (see
+   the pointer detection in script.js — media queries get this wrong on
+   touchscreen laptops). Until `has-pointer` lands, and on anything
+   driven by touch, the system cursor stays.
+═══════════════════════════════════════════ */
+html:not(.has-pointer) body,
+html:not(.has-pointer) .nav-toggle,
+html:not(.has-pointer) .btn-primary,
+html:not(.has-pointer) .btn-secondary,
+html:not(.has-pointer) .project-card,
+html:not(.has-pointer) .form-input,
+html:not(.has-pointer) .form-textarea {
+  cursor: auto;
+}
+
+html:not(.has-pointer) .cursor,
+html:not(.has-pointer) .cursor-ring { display: none; }
 
 @media (max-width: 768px) {
   :root {
@@ -1719,7 +2124,7 @@ footer {
     flex-direction: column;
     position: fixed;
     inset: 0;
-    background: rgba(8,8,8,0.97);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(20px);
     justify-content: center;
     align-items: center;
@@ -1737,7 +2142,7 @@ footer {
   .skills-grid { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
   .project-card.featured { grid-template-columns: 1fr; }
-  .project-card.featured .project-img { height: 200px; }
+  .project-card.featured .project-img { height: 240px; }
   .contact-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
   .education-card { grid-template-columns: 1fr; }
   .education-gpa { text-align: left; }

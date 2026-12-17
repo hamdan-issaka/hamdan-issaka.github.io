@@ -5,9 +5,10 @@ University of Ottawa.
 
 **Stack:** vanilla HTML / CSS / JS — no build step, no framework, no dependencies
 beyond Google Fonts.
-**Theme:** graphite base with an azure accent (`--accent: #4D9FFF`) and a silver
-highlight reserved for achievements. All accent/text pairs meet WCAG AA on the
-background; most reach AAA.
+**Theme:** snow-white page over warm beige bands, with an azure accent
+(`--accent: #1A5FD6`) and a deep-ink highlight reserved for achievements.
+All accent/text pairs meet WCAG AA on both the white and the beige
+surfaces; most reach AAA on white.
 
 ---
 
@@ -77,7 +78,7 @@ rather than claiming success. To remove that limitation, create a free form at
 ## Customising
 
 **Colours** — every colour is a CSS variable at the top of `styles.css`.
-Changing `--accent` and `--silver` re-themes the whole site.
+Changing `--accent`, `--bg-1` and `--ink` re-themes the whole site.
 
 **Contact details** — in `index.html`: `hissa035@uottawa.ca`,
 `+1 506-233-8384`, and the LinkedIn URL.
